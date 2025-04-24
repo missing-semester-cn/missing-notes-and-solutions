@@ -43,11 +43,9 @@ index: 6
         git log HEAD
         ```
         ![1.png]({{site.url}}/2020/solutions/images/6/5.png)
-    2. 使用 `git filter-branch` 清除提交记录
+    2. 使用 `git filter-repo` 清除提交记录(git filter-repo是官方推荐的更加高效和安全的工具：https://github.com/newren/git-filter-repo)
         ```bash
-        git filter-branch --force --index-filter\
-        'git rm --cached --ignore-unmatch ./my_password' \
-        --prune-empty --tag-name-filter cat -- --all
+        git filter-repo --invert-paths --path my_password --replace-refs delete-no-add
         ```
         文件已经删除
         ![1.png]({{site.url}}/2020/solutions/images/6/6.png)
