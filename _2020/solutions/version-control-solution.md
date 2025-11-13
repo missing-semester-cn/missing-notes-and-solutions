@@ -45,10 +45,8 @@ index: 6
         ![1.png]({{site.url}}/2020/solutions/images/6/5.png)
     2. 使用 `git filter-branch` 清除提交记录
         ```bash
-        git filter-branch --force --index-filter\
-        'git rm --cached --ignore-unmatch ./my_password' \
-        --prune-empty --tag-name-filter cat -- --all
-        ```
+        git filter-repo --path my_password --invert-paths
+       ```
         文件已经删除
         ![1.png]({{site.url}}/2020/solutions/images/6/6.png)
         提交记录已经删除
